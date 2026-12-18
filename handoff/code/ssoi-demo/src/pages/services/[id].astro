@@ -1,0 +1,48 @@
+---
+// One page per service, generated from src/content/services.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import Enquiry from '../../components/Enquiry.astro';
+import { getCollection, render } from 'astro:content';
+import site from '../../data/site.json';
+import { telLink, waLink } from '../../lib/images';
+
+export async function getStaticPaths() {
+  const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+  return services.map((entry) => ({ params: { id: entry.id }, props: { entry, all: services } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <PageHero title={d.title} text={d.summary} crumbs={[{ label: 'Services', href: '/services/' }, { label: d.title }]} art={d.icon === 'vertical' || d.icon === 'lateral' || d.icon === 'uplift' || d.icon === 'bidirectional' ? 'static' : d.icon === 'integrity' || d.icon === 'csl' ? 'integrity' : 'signal'} />
+  <section class="section">
+    <div class="wrap page-grid">
+      <article>
+        {d.image && <div class="figure"><Img src={d.image} alt={d.title} widths={[640, 960, 1280]} sizes="(max-width: 980px) 100vw, 760px" /></div>}
+        <div class="prose"><Content /></div>
+      </article>
+      <aside class="side">
+        <div class="side-card side-card--dark">
+          <h2>Need this test?</h2>
+          <p>Send the pile details and we will suggest the right test plan.</p>
+          <a class="btn" href="#enquiry">Request a quote <Icon name="arrow" size={18} /></a>
+          <a class="btn btn--ghost" href={waLink(site.whatsapp, `Hello, I would like to enquire about ${d.title}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp us</a>
+          <a class="btn btn--ghost" href={telLink(site.phones[0].number)}><Icon name="phone" size={18} /> {site.phones[0].number}</a>
+        </div>
+        <div class="side-card">
+          <h2>All services</h2>
+          <ul class="side-list">
+            {all.map((s) => (
+              <li><a href={`/services/${s.id}/`} aria-current={s.id === entry.id ? 'page' : undefined}>{s.data.title} <Icon name="arrow" size={16} /></a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <Enquiry />
+</Base>

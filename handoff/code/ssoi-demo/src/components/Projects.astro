@@ -1,0 +1,73 @@
+---
+// Featured case studies, from the Projects collection.
+import { getCollection } from 'astro:content';
+import Art from './Art.astro';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+
+const projects = (await getCollection('projects', (p) => p.data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="head">
+        <p class="eyebrow reveal">Case studies</p>
+        <h2 class="reveal">Projects built on tested foundations</h2>
+        <p class="reveal">Each project shows the problem, the tests we ran and what the results meant for the client.</p>
+      </div>
+      <a href="/projects/" class="btn btn--outline reveal">All projects <Icon name="arrow" size={18} /></a>
+    </div>
+
+    <ul class="proj-grid">
+      {projects.map((p, i) => (
+        <li class="reveal" style={`--d:${i * 0.1}s`}>
+          <a class="proj" href={`/projects/${p.id}/`}>
+            <div class="proj__media">
+              {p.data.image ? (
+                <Img src={p.data.image} alt={p.data.title} widths={[400, 700]} sizes="(max-width: 760px) 100vw, 380px" />
+              ) : (
+                <Art variant={p.data.art} id={`proj-${i}`} class="proj__art is-active" />
+              )}
+              {p.data.service && <span class="proj__tag">{p.data.service}</span>}
+            </div>
+            <div class="proj__body">
+              <p class="proj__meta">
+                <Icon name="pin" size={16} /> {p.data.location}{p.data.year && ` · ${p.data.year}`}
+                {site.showSampleTags && p.data.sample && <span class="sample-tag">Sample</span>}
+              </p>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+              <span class="link-arrow">Read case study <Icon name="arrow" size={16} /></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proj-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .proj-grid li { display: flex; }
+  .proj {
+    display: flex; flex-direction: column; width: 100%; border-radius: var(--radius-lg); overflow: hidden; background: #fff;
+    border: 1px solid var(--line); text-decoration: none; color: inherit; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+  }
+  .proj:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .proj__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(160deg, #10294a, #071526); }
+  .proj__media :global(img), .proj__media :global(.proj__art) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .proj:hover .proj__media :global(img), .proj:hover .proj__media :global(.proj__art) { transform: scale(1.05); }
+  .proj__tag {
+    position: absolute; left: 16px; bottom: 16px; padding: 6px 12px; border-radius: 999px; font-size: .75rem; font-weight: 800;
+    background: rgb(255 255 255 / 94%); color: var(--navy-700); max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .proj__body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .proj__meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .85rem; font-weight: 700; color: var(--steel); margin-bottom: 10px; }
+  .proj__meta .sample-tag { margin-left: auto; }
+  .proj__body > p:not(.proj__meta) { color: var(--muted); font-size: .93rem; flex: 1; }
+  @media (max-width: 980px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
+</style>

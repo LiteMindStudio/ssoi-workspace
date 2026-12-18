@@ -1,0 +1,14 @@
+# Private workspace repo (LiteMindStudio/ssoi-workspace). Never share or hand over (D93).
+
+# The website has its own repo (LiteMindStudio/ssoi-website)
+ssoi-website/
+
+# Old Laravel site: holds .env passwords and a database dump; never on GitHub
+ssoi-old/
+
+# Dependencies and local-only files
+node_modules/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+~$*

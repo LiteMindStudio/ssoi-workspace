@@ -1,0 +1,13 @@
+{
+  "title": "Trusted by contractors, consultants and developers",
+  "clients": [
+    { "name": "Client 1", "logo": "", "sample": true },
+    { "name": "Client 2", "logo": "", "sample": true },
+    { "name": "Client 3", "logo": "", "sample": true },
+    { "name": "Client 4", "logo": "", "sample": true },
+    { "name": "Client 5", "logo": "", "sample": true },
+    { "name": "Client 6", "logo": "", "sample": true },
+    { "name": "Client 7", "logo": "", "sample": true },
+    { "name": "Client 8", "logo": "", "sample": true }
+  ]
+}

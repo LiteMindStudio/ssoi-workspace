@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Services from '../../components/Services.astro';
+import Enquiry from '../../components/Enquiry.astro';
+---
+<Base title="Services" description="Pile load testing, HSDPT with CAPWAP, pile integrity, CSL, NDT and third party inspection from AD Structural Solutions, Kolkata.">
+  <PageHero title="Our services" text="Testing for deep foundations and existing structures, planned, executed and reported by one team." crumbs={[{ label: 'Services' }]} art="dynamic" />
+  <Services />
+  <Enquiry />
+</Base>

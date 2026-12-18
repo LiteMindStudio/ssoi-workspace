@@ -1,0 +1,61 @@
+---
+// One case study page per project, generated from src/content/projects.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Art from '../../components/Art.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import Enquiry from '../../components/Enquiry.astro';
+import site from '../../data/site.json';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const services = await getCollection('services');
+const service = services.find((s) => s.data.title === d.service);
+---
+<Base title={d.title} description={d.summary}>
+  <PageHero title={d.title} text={d.summary} crumbs={[{ label: 'Projects', href: '/projects/' }, { label: d.title }]} art={d.art}>
+    {site.showSampleTags && d.sample && <p class="sample-note"><span class="sample-tag">Sample</span> Placeholder case study</p>}
+  </PageHero>
+  <section class="section">
+    <div class="wrap page-grid">
+      <article>
+        <div class="figure">
+          {d.image ? <Img src={d.image} alt={d.title} widths={[640, 960, 1280]} sizes="(max-width: 980px) 100vw, 760px" /> : <Art variant={d.art} id="project-figure" class="is-active" />}
+        </div>
+        <dl class="meta-grid">
+          {d.client && <div><dt>Client</dt><dd>{d.client}</dd></div>}
+          {d.location && <div><dt>Location</dt><dd>{d.location}</dd></div>}
+          {d.year && <div><dt>Year</dt><dd>{d.year}</dd></div>}
+          {d.service && <div><dt>Service</dt><dd>{d.service}</dd></div>}
+        </dl>
+        <div class="prose"><Content /></div>
+      </article>
+      <aside class="side">
+        <div class="side-card side-card--dark">
+          <h2>Have a similar project?</h2>
+          <p>Tell us about your piles and we will suggest the right tests.</p>
+          <a class="btn" href="#enquiry">Request a quote <Icon name="arrow" size={18} /></a>
+        </div>
+        {service && (
+          <div class="side-card">
+            <h2>Service used</h2>
+            <p>{service.data.summary}</p>
+            <a class="link-arrow" href={`/services/${service.id}/`}>{service.data.title} <Icon name="arrow" size={16} /></a>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+  <Enquiry />
+</Base>
+
+<style>
+  .sample-note { margin-top: 16px !important; font-size: .95rem !important; }
+</style>

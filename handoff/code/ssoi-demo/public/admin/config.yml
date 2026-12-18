@@ -1,0 +1,246 @@
+# Sveltia CMS settings. Each collection below becomes a menu item at /admin.
+# Field names must match src/content.config.ts and the JSON files in src/data.
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/ssoi-website   # <-- change to the real repo
+  branch: main
+  # Sign-in helper for Cloudflare Pages (see README, "CMS login")
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+# Uploaded images are stored in src/assets/uploads so the site can resize and compress them.
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+site_url: https://www.ssoi.co.in
+display_url: https://www.ssoi.co.in
+
+collections:
+  # ---------- Home page ----------
+  - name: home
+    label: Home page
+    icon: home
+    files:
+      - name: banners
+        label: Banner slides
+        file: src/data/banners.json
+        fields:
+          - { name: intervalSeconds, label: Seconds per slide, widget: number, value_type: int, default: 6, min: 3, max: 20 }
+          - name: slides
+            label: Slides
+            label_singular: Slide
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Headline, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: image, label: Photo (wide, at least 1920 px), widget: image, required: false, hint: "Leave empty to show the built-in drawing below." }
+              - { name: alt, label: Photo description (for Google and screen readers), widget: string, required: false }
+              - name: art
+                label: Drawing (used when there is no photo)
+                widget: select
+                default: dynamic
+                options:
+                  - { label: Dynamic test rig, value: dynamic }
+                  - { label: CAPWAP signal chart, value: signal }
+                  - { label: Static load test, value: static }
+                  - { label: Pile integrity test, value: integrity }
+              - { name: primaryLabel, label: Main button text, widget: string, required: false }
+              - { name: primaryLink, label: Main button link, widget: string, required: false, hint: "Example: #enquiry or /services/hsdpt/" }
+              - { name: secondaryLabel, label: Second button text, widget: string, required: false }
+              - { name: secondaryLink, label: Second button link, widget: string, required: false }
+
+      - name: sections
+        label: Counters, about, process and FAQ
+        file: src/data/home.json
+        fields:
+          - name: stats
+            label: Counters
+            label_singular: Counter
+            widget: list
+            summary: "{{fields.value}}{{fields.suffix}} {{fields.label}}"
+            fields:
+              - { name: value, label: Number, widget: number, value_type: int }
+              - { name: suffix, label: After the number, widget: string, required: false, default: "+" }
+              - { name: label, label: Label, widget: string }
+              - { name: sample, label: Show "Sample" tag, widget: boolean, default: false }
+          - name: about
+            label: About section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - name: points
+                label: Key points
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: string }
+          - name: process
+            label: How we work (steps)
+            label_singular: Step
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: string }
+          - name: faq
+            label: FAQ
+            label_singular: Question
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: text }
+
+      - name: certificates
+        label: Certificates and approvals
+        file: src/data/certificates.json
+        fields:
+          - { name: title, label: Strip heading, widget: string }
+          - name: certificates
+            label: Certificates
+            label_singular: Certificate
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: issuer, label: Issued by, widget: string }
+              - { name: image, label: Badge or scan, widget: image, required: false }
+              - { name: sample, label: Show "Sample" tag, widget: boolean, default: false }
+
+      - name: clients
+        label: Client logos
+        file: src/data/clients.json
+        fields:
+          - { name: title, label: Section heading, widget: string }
+          - name: clients
+            label: Clients
+            label_singular: Client
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Client name, widget: string }
+              - { name: logo, label: Logo (PNG or SVG), widget: image, required: false }
+              - { name: sample, label: Show "Sample" tag, widget: boolean, default: false }
+
+  # ---------- Services ----------
+  - name: services
+    label: Services
+    label_singular: Service
+    icon: construction
+    folder: src/content/services
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Short summary (shown on cards), widget: text }
+      - name: category
+        label: Category
+        widget: select
+        default: Deep foundation testing
+        options: [Deep foundation testing, Non-destructive testing, Inspection and review, Training]
+      - name: icon
+        label: Icon
+        widget: select
+        default: dynamic
+        options:
+          - { label: Drop weight (HSDPT), value: dynamic }
+          - { label: Chart (CAPWAP), value: capwap }
+          - { label: Load down (vertical), value: vertical }
+          - { label: Load sideways (lateral), value: lateral }
+          - { label: Load up (uplift), value: uplift }
+          - { label: Both ways (bi-directional), value: bidirectional }
+          - { label: Hammer tap (integrity), value: integrity }
+          - { label: Two tubes (CSL), value: csl }
+          - { label: Wave (GRLWEAP), value: wave }
+          - { label: Building scan (NDT), value: ndt }
+          - { label: Clipboard (inspection), value: inspect }
+          - { label: Graduation cap (training), value: training }
+      - { name: order, label: Display order, widget: number, value_type: int, default: 99 }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: body, label: Details, widget: markdown }
+
+  # ---------- Projects ----------
+  - name: projects
+    label: Projects
+    label_singular: Project
+    icon: apartment
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, year, title]
+    summary: "{{title}} ({{year}})"
+    fields:
+      - { name: title, label: Project name, widget: string }
+      - { name: summary, label: Short summary (shown on cards), widget: text }
+      - { name: client, label: Client, widget: string, required: false }
+      - { name: location, label: Location, widget: string, required: false }
+      - name: service
+        label: Main service
+        widget: relation
+        collection: services
+        value_field: title
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - { name: image, label: Main photo, widget: image, required: false }
+      - name: art
+        label: Drawing (used when there is no photo)
+        widget: select
+        default: dynamic
+        options:
+          - { label: Dynamic test rig, value: dynamic }
+          - { label: CAPWAP signal chart, value: signal }
+          - { label: Static load test, value: static }
+          - { label: Pile integrity test, value: integrity }
+      - { name: featured, label: Show on home page, widget: boolean, default: true }
+      - { name: order, label: Display order, widget: number, value_type: int, default: 99 }
+      - { name: sample, label: Show "Sample" tag, widget: boolean, default: false }
+      - { name: body, label: "Case study (challenge, what we did, outcome)", widget: markdown }
+
+  # ---------- Settings ----------
+  - name: settings
+    label: Site settings
+    icon: settings
+    files:
+      - name: site
+        label: Company and contact details
+        file: src/data/site.json
+        fields:
+          - { name: company, label: Full company name, widget: string }
+          - { name: shortName, label: Short name, widget: string }
+          - { name: formerly, label: Line under the name, widget: string }
+          - { name: logo, label: Logo, widget: image, required: false, hint: "Leave empty to show the text logo." }
+          - { name: metaTitle, label: Google title (home page), widget: string, hint: "About 60 characters." }
+          - { name: metaDescription, label: Google description (home page), widget: text, hint: "About 155 characters." }
+          - { name: motto, label: Motto, widget: string }
+          - name: phones
+            label: Phone numbers
+            label_singular: Phone
+            widget: list
+            summary: "{{fields.name}}: {{fields.number}}"
+            fields:
+              - { name: name, label: Contact person, widget: string }
+              - { name: number, label: Number, widget: string }
+          - { name: whatsapp, label: WhatsApp number, widget: string }
+          - { name: whatsappMessage, label: WhatsApp starting message, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: address, label: Address, widget: text }
+          - { name: mapLink, label: Google Maps link, widget: string }
+          - { name: hours, label: Office hours, widget: string }
+          - { name: formEndpoint, label: Enquiry form endpoint, widget: string, required: false, hint: "Webhook or form service URL. Leave empty for demo mode." }
+          - name: social
+            label: Social links
+            widget: object
+            fields:
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+          - { name: showSampleTags, label: Show "Sample" tags on placeholder content, widget: boolean, default: true }

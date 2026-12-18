@@ -1,0 +1,30 @@
+---
+// Responsive picture for CMS images. Renders nothing if the file is missing,
+// so a half-filled CMS entry never breaks the build.
+import { Picture } from 'astro:assets';
+import { findImage } from '../lib/images';
+
+interface Props {
+  src?: string;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  priority?: boolean;
+}
+const { src, alt, widths = [480, 800, 1200], sizes = '100vw', class: cls, priority = false } = Astro.props;
+const image = findImage(src);
+---
+{image && (
+  <Picture
+    src={image}
+    alt={alt}
+    widths={widths.filter((w) => w <= image.width)}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    class={cls}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding={priority ? 'sync' : 'async'}
+  />
+)}

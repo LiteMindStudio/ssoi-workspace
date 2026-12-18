@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+
+// Read all services from src/content/services and sort them by "order".
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const projects = await getCollection('projects');
+---
+<Base>
+  <section class="hero">
+    <h1>{site.tagline}</h1>
+    <p>{site.heroText}</p>
+    <div class="stats">
+      {site.stats.map((s) => <div class="stat"><b>{s.value}</b>{s.label}</div>)}
+    </div>
+  </section>
+
+  <h2>Our services</h2>
+  <div class="grid">
+    {services.map((s) => (
+      <a class="card" href={`/services/${s.id}/`}>
+        <h3>{s.data.title}</h3>
+        <p class="muted">{s.data.summary}</p>
+      </a>
+    ))}
+  </div>
+
+  <h2>Recent projects</h2>
+  <div class="grid">
+    {projects.slice(0, 3).map((p) => (
+      <a class="card" href={`/projects/${p.id}/`}>
+        {p.data.image && <img src={p.data.image} alt={p.data.title} />}
+        <h3>{p.data.title}</h3>
+        <p class="muted">{p.data.location} · {p.data.year}</p>
+      </a>
+    ))}
+  </div>
+</Base>

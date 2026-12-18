@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Art from '../../components/Art.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import Enquiry from '../../components/Enquiry.astro';
+import site from '../../data/site.json';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Pile and foundation testing case studies by AD Structural Solutions.">
+  <PageHero title="Projects and case studies" text="What our clients needed, what we tested and what the results showed." crumbs={[{ label: 'Projects' }]} art="static" />
+  <section class="section">
+    <div class="wrap">
+      <ul class="proj-list">
+        {projects.map((p, i) => (
+          <li>
+            <a href={`/projects/${p.id}/`} class="proj-row">
+              <div class="proj-row__media">
+                {p.data.image ? <Img src={p.data.image} alt={p.data.title} widths={[400, 700]} sizes="(max-width: 760px) 100vw, 420px" /> : <Art variant={p.data.art} id={`plist-${i}`} class="is-active" />}
+              </div>
+              <div>
+                <p class="proj-row__meta">{[p.data.service, p.data.location, p.data.year].filter(Boolean).join(' · ')} {site.showSampleTags && p.data.sample && <span class="sample-tag">Sample</span>}</p>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.summary}</p>
+                <span class="link-arrow">Read case study <Icon name="arrow" size={16} /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Enquiry />
+</Base>
+
+<style>
+  .proj-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .proj-row { display: grid; grid-template-columns: 420px 1fr; gap: 36px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; color: inherit; transition: box-shadow .3s ease, transform .3s ease; }
+  .proj-row:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .proj-row__media { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: linear-gradient(160deg, #10294a, #071526); }
+  .proj-row__media :global(img), .proj-row__media :global(svg) { width: 100%; height: 100%; object-fit: cover; }
+  .proj-row h2 { font-size: 1.5rem; }
+  .proj-row p { color: var(--muted); }
+  .proj-row__meta { font-size: .85rem; font-weight: 700; color: var(--steel) !important; }
+  @media (max-width: 860px) { .proj-row { grid-template-columns: 1fr; gap: 20px; } }
+</style>

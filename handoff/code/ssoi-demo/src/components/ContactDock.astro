@@ -1,0 +1,45 @@
+---
+// Mobile: sticky Call / WhatsApp / Quote bar. Desktop: floating WhatsApp button.
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import { telLink, waLink } from '../lib/images';
+const wa = waLink(site.whatsapp, site.whatsappMessage);
+---
+<a class="wa-float" href={wa} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <Icon name="whatsapp" size={30} />
+</a>
+
+<nav class="dock" aria-label="Quick contact">
+  <a href={telLink(site.phones[0].number)}><Icon name="phone" size={20} /> Call</a>
+  <a href={wa} target="_blank" rel="noopener" class="dock__wa"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+  <a href="/#enquiry" class="dock__quote">Get a quote</a>
+</nav>
+
+<style>
+  .wa-float {
+    position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 60px; height: 60px; border-radius: 50%;
+    display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 12px 28px -8px rgb(37 211 102 / 60%);
+    transition: transform .2s ease;
+  }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: ring 2.4s ease-out infinite;
+  }
+  @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+
+  .dock { display: none; }
+  @media (max-width: 760px) {
+    .wa-float { display: none; }
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 96%);
+      backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -18px rgb(14 26 43 / 40%);
+    }
+    .dock a {
+      display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 12px;
+      font-weight: 800; font-size: .92rem; text-decoration: none; color: var(--navy-700); background: var(--soft);
+    }
+    .dock__wa { background: #e8f9ef !important; color: #0f7a3d !important; }
+    .dock__quote { background: var(--amber) !important; color: var(--navy-900) !important; }
+  }
+</style>

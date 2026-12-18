@@ -1,0 +1,36 @@
+---
+// Dark title band used on inner pages, with breadcrumbs.
+import Art from './Art.astro';
+interface Props { title: string; text?: string; crumbs?: { label: string; href?: string }[]; art?: string; }
+const { title, text, crumbs = [], art = 'signal' } = Astro.props;
+---
+<section class="page-hero">
+  <Art variant={art} id="page-hero" class="page-hero__art is-active" />
+  <div class="wrap page-hero__in">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <h1>{title}</h1>
+    {text && <p>{text}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero { position: relative; overflow: hidden; color: #b8c7da; background: radial-gradient(900px 500px at 80% 0%, #17375f, transparent 65%), linear-gradient(160deg, #0b1f38, #071526); }
+  .page-hero :global(.page-hero__art) { position: absolute; right: 0; top: 0; height: 100%; width: 55%; opacity: .55; mask-image: linear-gradient(90deg, transparent, #000 40%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); }
+  .page-hero__in { position: relative; padding-block: clamp(56px, 8vw, 96px); }
+  .page-hero h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.2rem); max-width: 760px; margin-bottom: 16px; text-wrap: balance; }
+  .page-hero p { font-size: 1.12rem; max-width: 640px; margin: 0; }
+  .crumbs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 20px; font-size: .88rem; font-weight: 700; }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; color: #5d7290; }
+  .crumbs a { color: #9fb2c9; text-decoration: none; }
+  .crumbs a:hover { color: var(--amber); }
+  .crumbs span { color: var(--amber); }
+  @media (max-width: 760px) { .page-hero :global(.page-hero__art) { width: 100%; opacity: .2; } }
+</style>

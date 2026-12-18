@@ -1,0 +1,9 @@
+{
+  "title": "Accreditations and approvals",
+  "certificates": [
+    { "title": "Accreditation certificate", "issuer": "Issuing body", "image": "", "sample": true },
+    { "title": "Quality certification", "issuer": "Issuing body", "image": "", "sample": true },
+    { "title": "Client approval letter", "issuer": "Client name", "image": "", "sample": true },
+    { "title": "Appreciation letter", "issuer": "Client name", "image": "", "sample": true }
+  ]
+}

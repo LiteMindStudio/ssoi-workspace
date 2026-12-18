@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import site from '../data/site.json';
+import { telLink, waLink } from '../lib/images';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order).slice(0, 7);
+const socials = Object.entries(site.social).filter(([, url]) => url);
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__about">
+      <Logo light />
+      <p>{site.company}. Pile and foundation testing, non-destructive testing and third party inspection.</p>
+      <blockquote>“{site.motto}”</blockquote>
+      {socials.length > 0 && (
+        <div class="footer__social">
+          {socials.map(([name, url]) => <a href={url} aria-label={name} rel="noopener" target="_blank"><Icon name={name} size={18} /></a>)}
+        </div>
+      )}
+    </div>
+
+    <nav aria-label="Services">
+      <h3>Services</h3>
+      <ul>{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.title}</a></li>)}</ul>
+    </nav>
+
+    <nav aria-label="Company">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="/#about">About us</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/services/">All services</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#enquiry">Request a quote</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h3>Get in touch</h3>
+      <ul class="footer__contact">
+        {site.phones.map((p) => (
+          <li><Icon name="phone" size={18} /><a href={telLink(p.number)}>{p.number}</a> <span>{p.name}</span></li>
+        ))}
+        <li><Icon name="whatsapp" size={18} /><a href={waLink(site.whatsapp, site.whatsappMessage)} rel="noopener" target="_blank">{site.whatsapp}</a></li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><Icon name="pin" size={18} /><a href={site.mapLink} rel="noopener" target="_blank">{site.address}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer__bottom">
+    <p>© {year} {site.company}. All rights reserved.</p>
+    <p>Website by <a href="https://litemindstudio.com" rel="noopener" target="_blank">LiteMind Studio</a></p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--navy-900); color: #93a7bf; font-size: .95rem; padding-top: 72px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr .8fr 1.2fr; gap: 48px; padding-bottom: 56px; }
+  .footer h3 { color: #fff; font-size: 1rem; margin-bottom: 18px; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer a { color: #c6d3e3; text-decoration: none; overflow-wrap: anywhere; }
+  .footer a:hover { color: var(--amber); }
+  .footer__about p { margin-top: 20px; }
+  .footer blockquote { margin: 0; padding-left: 16px; border-left: 2px solid var(--amber); font-style: italic; color: #b5c4d6; }
+  .footer__social { display: flex; gap: 10px; margin-top: 20px; }
+  .footer__social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgb(255 255 255 / 8%); }
+  .footer__contact li { display: grid; grid-template-columns: 18px 1fr; gap: 4px 12px; align-items: start; }
+  .footer__contact :global(svg) { color: var(--amber); margin-top: 3px; }
+  .footer__contact span { grid-column: 2; font-size: .82rem; margin-top: -6px; }
+  .footer__bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 22px; border-top: 1px solid rgb(255 255 255 / 8%); font-size: .85rem; }
+  .footer__bottom p { margin: 0; }
+  @media (max-width: 980px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .footer__grid { grid-template-columns: 1fr; gap: 36px; } }
+</style>

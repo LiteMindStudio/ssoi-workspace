@@ -1,0 +1,137 @@
+---
+// Full-width sliding banner. Slides are edited in the CMS under "Home page banners".
+// A slide with a photo shows the photo; without one it shows the built-in technical artwork.
+import Art from './Art.astro';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import banners from '../data/banners.json';
+
+const slides = banners.slides;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights" data-slider data-interval={banners.intervalSeconds}>
+  <div class="hero__track">
+    {slides.map((s, i) => (
+      <div
+        class:list={['slide', { 'is-active': i === 0, 'slide--photo': s.image }]}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${slides.length}`}
+        aria-hidden={i === 0 ? undefined : 'true'}
+        data-slide
+      >
+        <div class="slide__bg">
+          {s.image ? (
+            <Img src={s.image} alt={s.alt || ''} widths={[640, 960, 1280, 1920]} sizes="100vw" class="slide__photo" priority={i === 0} />
+          ) : (
+            <Art variant={s.art || 'dynamic'} id={`hero-${i}`} class="slide__art" />
+          )}
+        </div>
+        <div class="wrap slide__content">
+          <p class="eyebrow">{s.eyebrow}</p>
+          {i === 0 ? <h1>{s.title}</h1> : <h2 class="slide__title">{s.title}</h2>}
+          <p class="slide__text">{s.text}</p>
+          <div class="slide__ctas">
+            {s.primaryLabel && <a class="btn" href={s.primaryLink} tabindex={i === 0 ? undefined : '-1'}>{s.primaryLabel} <Icon name="arrow" size={18} /></a>}
+            {s.secondaryLabel && <a class="btn btn--ghost" href={s.secondaryLink} tabindex={i === 0 ? undefined : '-1'}>{s.secondaryLabel}</a>}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {slides.length > 1 && (
+    <div class="wrap hero__controls">
+      <p class="hero__count" aria-hidden="true"><b data-count>01</b> / {pad(slides.length)}</p>
+      <div class="hero__dots">
+        {slides.map((s, i) => (
+          <button type="button" class:list={['dot', { 'is-active': i === 0 }]} aria-label={`Show slide ${i + 1}: ${s.title}`} aria-current={i === 0 ? 'true' : undefined} data-dot={i}>
+            <span></span>
+          </button>
+        ))}
+      </div>
+      <div class="hero__arrows">
+        <button type="button" aria-label="Previous slide" data-prev><Icon name="prev" size={20} /></button>
+        <button type="button" aria-label="Next slide" data-next><Icon name="next" size={20} /></button>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .hero {
+    --interval: 6s;
+    position: relative; overflow: hidden; color: #c6d3e3;
+    background: radial-gradient(1200px 600px at 75% 10%, #17375f 0%, transparent 60%), linear-gradient(160deg, #0b1f38 0%, #071526 100%);
+  }
+  .hero__track { display: grid; }
+  .slide {
+    grid-area: 1 / 1; position: relative; display: flex; align-items: center;
+    min-height: clamp(600px, 84vh, 780px); padding-block: 80px 140px;
+    opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s 1s;
+  }
+  .slide.is-active { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s; z-index: 1; }
+
+  .slide__bg { position: absolute; inset: 0; pointer-events: none; }
+  .slide__bg :global(.slide__art) {
+    position: absolute; right: 0; top: 0; height: 100%; width: min(62%, 900px);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+  }
+  .slide__bg :global(picture), .slide__bg :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide--photo .slide__bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgb(7 21 38 / 92%) 0%, rgb(7 21 38 / 70%) 45%, rgb(7 21 38 / 25%) 100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .slide--photo.is-active .slide__bg :global(img) { animation: zoom calc(var(--interval) + 2s) ease-out both; }
+  }
+  @keyframes zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+  .slide__content { position: relative; z-index: 1; }
+  .slide__content > * { max-width: 620px; }
+  .slide h1, .slide__title { color: #fff; font-size: clamp(2.3rem, 5.4vw, 4.2rem); margin-bottom: 20px; text-wrap: balance; }
+  .slide__text { font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: #b8c7da; max-width: 540px; margin-bottom: 34px; }
+  .slide__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* Text rises in when a slide becomes active */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide__content > * { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .is-active .slide__content > * { opacity: 1; transform: none; }
+    .is-active .slide__content > :nth-child(2) { transition-delay: .12s; }
+    .is-active .slide__content > :nth-child(3) { transition-delay: .24s; }
+    .is-active .slide__content > :nth-child(4) { transition-delay: .36s; }
+  }
+
+  .hero__controls {
+    position: absolute; left: 0; right: 0; bottom: 40px; z-index: 2;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .hero__count { margin: 0; font-weight: 700; font-size: .9rem; color: #7f93ad; font-variant-numeric: tabular-nums; }
+  .hero__count b { color: #fff; font-size: 1.1rem; }
+  .hero__dots { display: flex; gap: 10px; }
+  .dot { width: 56px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+  .dot span { display: block; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 22%); overflow: hidden; position: relative; }
+  .dot span::after { content: ''; position: absolute; inset: 0; background: var(--amber); transform: scaleX(0); transform-origin: left; }
+  .dot.is-active span::after { transform: scaleX(1); }
+  .hero.is-playing .dot.is-active span::after { animation: fill var(--interval) linear both; }
+  .hero.is-paused .dot.is-active span::after { animation-play-state: paused; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero__arrows { margin-left: auto; display: flex; gap: 10px; }
+  .hero__arrows button {
+    width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 25%); background: rgb(255 255 255 / 4%);
+    color: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease, border-color .2s ease;
+  }
+  .hero__arrows button:hover { background: var(--amber); border-color: var(--amber); color: var(--navy-900); }
+
+  @media (max-width: 1200px) and (min-width: 761px) {
+    .slide__bg :global(.slide__art) { opacity: .55; }
+  }
+  @media (max-width: 760px) {
+    .slide { min-height: 0; padding-block: 56px 120px; align-items: flex-start; }
+    .slide__bg :global(.slide__art) { width: 100%; opacity: .32; mask-image: linear-gradient(180deg, transparent 0%, #000 55%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
+    .slide__ctas .btn { flex: 1 1 100%; }
+    .hero__controls { bottom: 28px; gap: 16px; }
+    .hero__arrows { display: none; }
+    .dot { width: 40px; }
+  }
+</style>

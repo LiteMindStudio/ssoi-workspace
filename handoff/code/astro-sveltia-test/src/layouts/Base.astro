@@ -1,0 +1,53 @@
+---
+// The "front-matter" between the --- lines runs at BUILD time (like a Python script
+// that prepares variables). Everything below it is the HTML template.
+import site from '../data/site.json';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.company}` : site.company}</title>
+    <meta name="description" content={site.tagline} />
+  </head>
+  <body>
+    <header class="wrap nav">
+      <a href="/" class="brand">{site.company}</a>
+      <nav>
+        <a href="/services/">Services</a>
+        <a href="/projects/">Projects</a>
+        <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="btn">Call us</a>
+      </nav>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer class="wrap foot">
+      <p>{site.company} · {site.phone} · {site.email}</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { --brand: #0b4f8a; --ink: #1d2733; --muted: #5b6875; --bg: #f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding-block: 16px; flex-wrap: wrap; gap: 8px; }
+  .nav nav { display: flex; gap: 16px; align-items: center; }
+  .nav a { color: var(--ink); text-decoration: none; }
+  .brand { font-weight: 700; color: var(--brand) !important; }
+  .btn { background: var(--brand); color: #fff !important; padding: 8px 16px; border-radius: 6px; }
+  .hero { padding: 48px 0; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 12px; line-height: 1.2; }
+  .hero p { color: var(--muted); max-width: 640px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 24px 0; }
+  .stat { background: var(--bg); padding: 16px; border-radius: 8px; }
+  .stat b { font-size: 1.8rem; color: var(--brand); display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { border: 1px solid #e3e8ee; border-radius: 8px; padding: 16px; text-decoration: none; color: inherit; display: block; }
+  .card:hover { border-color: var(--brand); }
+  .card img { width: 100%; border-radius: 6px; }
+  .muted { color: var(--muted); }
+  .foot { border-top: 1px solid #e3e8ee; margin-top: 48px; padding-block: 24px; color: var(--muted); }
+</style>

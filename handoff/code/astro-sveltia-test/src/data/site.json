@@ -1,0 +1,12 @@
+{
+  "company": "AD Structural Solutions (OPC) Pvt Ltd",
+  "tagline": "Pile and foundation testing you can build on",
+  "heroText": "36 years of deep foundation testing across India: high strain dynamic testing, static load tests, pile integrity and third party inspection.",
+  "phone": "+91 00000 00000",
+  "email": "info@example.com",
+  "stats": [
+    { "label": "Years of experience", "value": "36+" },
+    { "label": "Projects tested", "value": "500+" },
+    { "label": "States served", "value": "15+" }
+  ]
+}

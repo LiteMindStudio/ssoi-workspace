@@ -1,0 +1,54 @@
+---
+// Client logo strip (scrolls slowly, pauses on hover). Edited in the CMS under "Clients".
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import data from '../data/clients.json';
+import site from '../data/site.json';
+
+const clients = data.clients;
+const anySample = clients.some((c) => c.sample);
+---
+<section class="section clients" id="clients">
+  <div class="wrap">
+    <div class="head head--center">
+      <p class="eyebrow reveal">Our clients</p>
+      <h2 class="reveal">{data.title}</h2>
+      {site.showSampleTags && anySample && <p class="reveal"><span class="sample-tag">Sample</span> Logos below are placeholders for your client list.</p>}
+    </div>
+  </div>
+  <div class="marquee reveal">
+    {/* The list is repeated once so the loop looks seamless; the copy is hidden from screen readers. */}
+    {[0, 1].map((copy) => (
+      <ul class="marquee__row" aria-hidden={copy ? 'true' : undefined}>
+        {clients.map((c) => (
+          <li class="client">
+            {c.logo ? (
+              <Img src={c.logo} alt={copy ? '' : c.name} widths={[160, 320]} sizes="160px" class="client__logo" />
+            ) : (
+              <span class="client__ph"><Icon name="building" size={26} /> {c.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  .clients { padding-top: 0; padding-bottom: clamp(64px, 8vw, 96px); }
+  .marquee {
+    display: flex; overflow: hidden; gap: 20px;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee__row { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-shrink: 0; min-width: 100%; justify-content: space-around; }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__row { animation: scroll 40s linear infinite; }
+    .marquee:hover .marquee__row { animation-play-state: paused; }
+  }
+  @keyframes scroll { to { transform: translateX(calc(-100% - 20px)); } }
+  .client { display: grid; place-items: center; width: 200px; height: 96px; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; flex-shrink: 0; }
+  .client :global(.client__logo) { max-width: 150px; max-height: 56px; width: auto; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .3s ease, opacity .3s ease; }
+  .client:hover :global(.client__logo) { filter: none; opacity: 1; }
+  .client__ph { display: flex; align-items: center; gap: 10px; color: #8a9bb0; font-weight: 800; letter-spacing: -0.01em; }
+</style>

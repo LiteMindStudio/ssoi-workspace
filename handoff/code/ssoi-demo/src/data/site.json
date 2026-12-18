@@ -1,0 +1,22 @@
+{
+  "company": "AD Structural Solutions (OPC) Private Limited",
+  "shortName": "AD Structural Solutions",
+  "formerly": "Formerly Structural Solutions of India",
+  "logo": "",
+  "metaTitle": "Pile Load Testing, HSDPT & CAPWAP in Kolkata | AD Structural Solutions",
+  "metaDescription": "Pile and foundation testing for 36 years: HSDPT with CAPWAP, static load tests, pile integrity, CSL and third party inspection. Based in Kolkata.",
+  "motto": "Upholding and enhancing the honour, integrity and dignity of the engineering profession.",
+  "phones": [
+    { "name": "Dipankar Modak", "number": "+91 90880 56301" },
+    { "name": "Ravi Saini", "number": "+91 93161 07737" }
+  ],
+  "whatsapp": "+91 90734 72445",
+  "whatsappMessage": "Hello, I would like to enquire about pile testing for my project.",
+  "email": "structuralsolutionsofindia@gmail.com",
+  "address": "GC-10, Rabindra Pally, Jyangra, Baguihati, Kolkata, West Bengal 700059",
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=GC-10+Rabindra+Pally+Jyangra+Baguihati+Kolkata+700059",
+  "hours": "Mon to Sat, 10 AM to 6 PM (to be confirmed)",
+  "formEndpoint": "",
+  "social": { "linkedin": "", "facebook": "", "youtube": "" },
+  "showSampleTags": true
+}

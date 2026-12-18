@@ -1,0 +1,103 @@
+---
+// Enquiry form and contact details.
+// The form posts to "Form endpoint" in Site settings (for example an n8n webhook or Web3Forms).
+// With no endpoint set, it shows a demo message instead of sending.
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import { telLink, waLink } from '../lib/images';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="section enquiry" id="enquiry">
+  <div class="wrap enquiry__grid">
+    <div class="enquiry__info">
+      <p class="eyebrow reveal">Contact us</p>
+      <h2 class="reveal">Planning a pile test? Let's talk.</h2>
+      <p class="reveal">Share your project details and our engineers will get back to you with the right test plan and a quote.</p>
+
+      <ul class="contact-list">
+        {site.phones.map((p) => (
+          <li class="reveal">
+            <span class="contact-list__icon"><Icon name="phone" size={20} /></span>
+            <span><small>Call {p.name}</small><a href={telLink(p.number)}>{p.number}</a></span>
+          </li>
+        ))}
+        <li class="reveal">
+          <span class="contact-list__icon contact-list__icon--wa"><Icon name="whatsapp" size={20} /></span>
+          <span><small>WhatsApp</small><a href={waLink(site.whatsapp, site.whatsappMessage)} target="_blank" rel="noopener">{site.whatsapp}</a></span>
+        </li>
+        <li class="reveal">
+          <span class="contact-list__icon"><Icon name="mail" size={20} /></span>
+          <span><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></span>
+        </li>
+        <li class="reveal">
+          <span class="contact-list__icon"><Icon name="pin" size={20} /></span>
+          <span><small>Office</small><a href={site.mapLink} target="_blank" rel="noopener">{site.address}</a></span>
+        </li>
+        <li class="reveal">
+          <span class="contact-list__icon"><Icon name="clock" size={20} /></span>
+          <span><small>Office hours</small>{site.hours}</span>
+        </li>
+      </ul>
+    </div>
+
+    <form class="form reveal" action={site.formEndpoint || undefined} method="post" data-form data-endpoint={site.formEndpoint}>
+      <h3>Request a quote</h3>
+      <p class="form__note">Tell us about your project and we will get back to you.</p>
+      <div class="form__grid">
+        <label>Your name *<input name="name" autocomplete="name" required /></label>
+        <label>Phone *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" /></label>
+        <label>Company<input name="company" autocomplete="organization" /></label>
+        <label>Service needed
+          <select name="service">
+            <option value="">Not sure yet</option>
+            {services.map((s) => <option>{s.data.title}</option>)}
+          </select>
+        </label>
+        <label>Project location<input name="location" placeholder="City, State" /></label>
+        <label class="form__full">Project details<textarea name="message" rows="4" placeholder="Pile type, diameter, number of piles, test load, timeline"></textarea></label>
+        {/* Spam trap: real people never see or fill this field */}
+        <label class="form__trap" aria-hidden="true">Leave empty<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <button class="btn form__submit" type="submit">Send enquiry <Icon name="arrow" size={18} /></button>
+      <p class="form__status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .enquiry { background: radial-gradient(800px 500px at 0% 100%, #17375f, transparent 70%), var(--navy-900); color: #b8c7da; }
+  .enquiry h2 { color: #fff; }
+  .enquiry .eyebrow { color: var(--amber); }
+  .enquiry__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
+  .enquiry__info > p:not(.eyebrow) { font-size: 1.08rem; }
+  .contact-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 18px; }
+  .contact-list li { display: flex; gap: 16px; align-items: center; }
+  .contact-list small { display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #7f93ad; }
+  .contact-list a { overflow-wrap: anywhere; color: #fff; text-decoration: none; font-weight: 700; }
+  .contact-list a:hover { color: var(--amber); }
+  .contact-list__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; background: rgb(255 255 255 / 7%); color: var(--amber); border: 1px solid rgb(255 255 255 / 8%); }
+  .contact-list__icon--wa { color: #25d366; }
+
+  .form { background: #fff; color: var(--text); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow-lg); }
+  .form h3 { font-size: 1.5rem; margin-bottom: 4px; }
+  .form__note { color: var(--muted); font-size: .92rem; }
+  .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 24px; }
+  .form label { display: grid; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--ink); }
+  .form__full { grid-column: 1 / -1; }
+  .form input, .form select, .form textarea {
+    width: 100%; font: inherit; font-weight: 500; font-size: 1rem; color: var(--ink); padding: 12px 14px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--soft); transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+  .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--steel); background: #fff; box-shadow: 0 0 0 4px rgb(44 108 176 / 14%); }
+  .form textarea { resize: vertical; }
+  .form__trap { position: absolute; left: -9999px; }
+  .form__submit { width: 100%; }
+  .form__status { margin: 14px 0 0; font-weight: 700; text-align: center; min-height: 1.6em; }
+  .form__status.is-ok { color: #0f7a3d; }
+  .form__status.is-error { color: #b42318; }
+  @media (max-width: 900px) { .enquiry__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .form__grid { grid-template-columns: 1fr; } }
+</style>

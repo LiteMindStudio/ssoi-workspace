@@ -1,0 +1,44 @@
+{
+  "stats": [
+    { "value": 36, "suffix": "+", "label": "Years of experience", "sample": false },
+    { "value": 500, "suffix": "+", "label": "Projects completed", "sample": true },
+    { "value": 5000, "suffix": "+", "label": "Piles tested", "sample": true },
+    { "value": 15, "suffix": "+", "label": "States served", "sample": true }
+  ],
+  "about": {
+    "eyebrow": "Who we are",
+    "title": "Testing the foundations that projects stand on",
+    "text": "AD Structural Solutions (OPC) Private Limited, formerly Structural Solutions of India, has spent 36 years testing the piles and foundations that buildings, bridges and plants stand on. Our engineers plan the test, run it on site and write the report, so you deal with one accountable team from start to finish.",
+    "points": [
+      { "title": "36 years in the field", "text": "Experience across soil conditions, pile types and project sizes." },
+      { "title": "Tested to code", "text": "Work carried out to IS 2911 and ASTM D4945 methods." },
+      { "title": "Clear reports", "text": "Results your consultant and client can act on, without jargon." },
+      { "title": "Independent view", "text": "Third party review for owners, consultants and lenders." }
+    ]
+  },
+  "process": [
+    { "title": "Share your requirement", "text": "Pile details, drawings, soil report and timelines." },
+    { "title": "Test plan", "text": "We suggest the right test, quantity and set-up." },
+    { "title": "On-site testing", "text": "Our engineers mobilise and carry out the tests." },
+    { "title": "Analysis", "text": "Data is checked and analysed, including CAPWAP where needed." },
+    { "title": "Report", "text": "A clear report with results and recommendations." }
+  ],
+  "faq": [
+    {
+      "q": "Static load test or high strain dynamic test: which do I need?",
+      "a": "A static load test is the reference method and is often required for initial piles. A high strain dynamic test is faster and more economical, so it is used to check more piles on the same site. Many projects use both. We will suggest the right mix for your specification."
+    },
+    {
+      "q": "What is CAPWAP analysis?",
+      "a": "CAPWAP matches the signals recorded during a high strain test with a model of the pile and soil. It estimates static capacity and splits it between shaft friction and end bearing."
+    },
+    {
+      "q": "When should piles be checked for integrity?",
+      "a": "Low strain integrity testing is quick and is often done on all piles once the concrete has gained enough strength. It finds cracks, necking, voids and length issues before the pile cap is cast."
+    },
+    {
+      "q": "What do you need from us before testing?",
+      "a": "Pile layout and details, the soil investigation report, required test load or specification, and site access. For dynamic tests the pile head is prepared to our guidance."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+// Accreditation strip under the banner. Edited in the CMS under "Certificates".
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import data from '../data/certificates.json';
+import site from '../data/site.json';
+---
+<section class="certs" aria-labelledby="certs-title">
+  <div class="wrap certs__in">
+    <h2 id="certs-title" class="certs__title"><Icon name="shield" size={22} /> {data.title}</h2>
+    <ul class="certs__list">
+      {data.certificates.map((c) => (
+        <li class="cert">
+          {c.image ? (
+            <Img src={c.image} alt={`${c.title}, ${c.issuer}`} widths={[120, 240]} sizes="60px" class="cert__img" />
+          ) : (
+            <span class="cert__seal"><Icon name="seal" size={26} /></span>
+          )}
+          <span>
+            <strong>{c.title}</strong>
+            <small>{c.issuer} {site.showSampleTags && c.sample && <span class="sample-tag">Sample</span>}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .certs { background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+  .certs__in { display: flex; align-items: center; gap: 32px; padding-block: 26px; }
+  .certs__title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; color: var(--navy-600); flex-shrink: 0; max-width: 170px; line-height: 1.4; }
+  .certs__title :global(svg) { color: var(--amber-600); flex-shrink: 0; }
+  .certs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; }
+  .cert { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s ease, box-shadow .2s ease; }
+  .cert:hover { border-color: #c9d6e6; box-shadow: var(--shadow-sm); }
+  .cert__seal { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; color: var(--amber-600); background: linear-gradient(145deg, #fff7e8, #fdebc8); }
+  .cert :global(.cert__img) { width: 46px; height: 46px; object-fit: contain; }
+  .cert strong { display: block; color: var(--ink); font-size: .9rem; line-height: 1.3; }
+  .cert small { color: var(--muted); font-size: .78rem; }
+  @media (max-width: 1080px) { .certs__in { flex-direction: column; align-items: flex-start; gap: 16px; } .certs__title { max-width: none; } .certs__list { width: 100%; } }
+  @media (max-width: 760px) { .certs__list { grid-template-columns: 1fr 1fr; } .cert { padding: 10px; } }
+</style>

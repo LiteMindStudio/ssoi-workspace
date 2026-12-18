@@ -1,0 +1,41 @@
+{
+  "intervalSeconds": 6,
+  "slides": [
+    {
+      "eyebrow": "36 years of foundation testing",
+      "title": "Strength in every structure",
+      "text": "Pile and foundation testing for builders, contractors and consultants: dynamic and static load tests, integrity checks and independent inspection.",
+      "image": "",
+      "art": "dynamic",
+      "alt": "",
+      "primaryLabel": "Request a quote",
+      "primaryLink": "#enquiry",
+      "secondaryLabel": "Explore services",
+      "secondaryLink": "#services"
+    },
+    {
+      "eyebrow": "HSDPT + CAPWAP",
+      "title": "Pile capacity, verified on site",
+      "text": "High strain dynamic testing with CAPWAP signal matching. A faster, economical way to check capacity on driven and bored piles.",
+      "image": "",
+      "art": "signal",
+      "alt": "",
+      "primaryLabel": "About HSDPT",
+      "primaryLink": "/services/hsdpt/",
+      "secondaryLabel": "Book a test",
+      "secondaryLink": "#enquiry"
+    },
+    {
+      "eyebrow": "Static load testing",
+      "title": "The reference test for every pile",
+      "text": "Vertical, lateral, uplift and bi-directional static load tests, carried out as per IS 2911 with clear, engineer-ready reports.",
+      "image": "",
+      "art": "static",
+      "alt": "",
+      "primaryLabel": "About load tests",
+      "primaryLink": "/services/vertical-load-test/",
+      "secondaryLabel": "Talk to an engineer",
+      "secondaryLink": "#enquiry"
+    }
+  ]
+}

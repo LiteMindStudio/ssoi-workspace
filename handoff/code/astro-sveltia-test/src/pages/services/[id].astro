@@ -1,0 +1,18 @@
+---
+// [id] in the filename = one page is generated per service at build time.
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry); // turns the Markdown body into HTML
+---
+<Base title={entry.data.title}>
+  <h1>{entry.data.title}</h1>
+  <p class="muted">{entry.data.summary}</p>
+  {entry.data.image && <img src={entry.data.image} alt={entry.data.title} style="max-width:100%" />}
+  <Content />
+</Base>

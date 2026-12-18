@@ -1,0 +1,66 @@
+# Sveltia CMS config. Each "collection" becomes a menu item in /admin.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/ssoi-astro-sveltia-test   # <-- change this
+  branch: main
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev  # only for Option C in README
+
+# Where uploaded images are saved in the repo, and the URL used on the site.
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Short summary, widget: text }
+      - { name: order, label: Display order, widget: number, value_type: int, default: 99 }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: body, label: Details, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Project name, widget: string }
+      - { name: client, label: Client, widget: string, required: false }
+      - { name: location, label: Location, widget: string, required: false }
+      - name: service
+        label: Service
+        widget: relation
+        collection: services
+        value_field: title
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: body, label: Case study, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Home page and contact
+        file: src/data/site.json
+        fields:
+          - { name: company, label: Company name, widget: string }
+          - { name: tagline, label: Hero headline, widget: string }
+          - { name: heroText, label: Hero text, widget: text }
+          - { name: phone, label: Phone, widget: string }
+          - { name: email, label: Email, widget: string }
+          - name: stats
+            label: Counters
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Value, widget: string }

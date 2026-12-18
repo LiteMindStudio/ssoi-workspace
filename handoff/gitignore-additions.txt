@@ -1,0 +1,4 @@
+# Private Claude Code files: never commit (add before the first commit)
+CLAUDE.md
+CLAUDE.local.md
+.claude/

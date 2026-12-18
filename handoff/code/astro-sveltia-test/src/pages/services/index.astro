@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Services">
+  <h1>Services</h1>
+  <div class="grid">
+    {services.map((s) => (
+      <a class="card" href={`/services/${s.id}/`}>
+        <h3>{s.data.title}</h3>
+        <p class="muted">{s.data.summary}</p>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170">
+  <circle cx="132" cy="80" r="70" fill="#f1f2f5"/>
+  <!-- chat bubble (typing) -->
+  <g class="rc-bubble">
+    <rect x="22" y="34" width="58" height="30" rx="10" fill="#000" opacity=".06" transform="translate(0 3)"/>
+    <rect x="22" y="34" width="58" height="30" rx="10" fill="#fff" stroke="#d9dce2"/>
+    <path d="M36 63l-4 9 12-9" fill="#fff" stroke="#d9dce2" stroke-linejoin="round"/>
+    <path d="M34 62h12" stroke="#fff" stroke-width="3"/>
+    <circle class="rc-dot" cx="40" cy="49" r="3.2" fill="#f66f1e"/>
+    <circle class="rc-dot" cx="51" cy="49" r="3.2" fill="#f66f1e" style="--i:1"/>
+    <circle class="rc-dot" cx="62" cy="49" r="3.2" fill="#f66f1e" style="--i:2"/>
+  </g>
+  <!-- mail card -->
+  <g class="rc-card">
+    <rect x="182" y="26" width="44" height="30" rx="8" fill="#000" opacity=".06" transform="translate(0 3)"/>
+    <rect x="182" y="26" width="44" height="30" rx="8" fill="#fff" stroke="#d9dce2"/>
+    <rect x="192" y="34" width="24" height="15" rx="2" fill="none" stroke="#3b3a40" stroke-width="2"/>
+    <path d="M192 35l12 8 12-8" fill="none" stroke="#f66f1e" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="223" cy="28" r="6" fill="#f66f1e"/>
+    <path d="M220.5 28l1.8 1.8 3.4-3.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- person: hair back, body, neck, head -->
+  <path d="M121 60c0-14 8-24 21-24s21 9 20 25c0 9-2 18-6 22h-30c-4-5-5-13-5-23Z" fill="#2a2a2f"/>
+  <path d="M100 129c0-25 15-40 40-40s40 15 40 40Z" fill="#3b3a40"/>
+  <path d="M130 90l10 17 10-17Z" fill="#fff"/>
+  <path d="M136 90l4 8 4-8Z" fill="#f66f1e"/>
+  <rect x="155" y="105" width="11" height="6" rx="1.5" fill="#f66f1e"/>
+  <rect x="134" y="76" width="12" height="15" rx="4" fill="#d39a72"/>
+  <ellipse cx="140" cy="64" rx="14.5" ry="16.5" fill="#e2ad86"/>
+  <path d="M125 60c1-12 8-18 17-18 8 0 14 5 15 14-7 0-15-3-20-9-3 6-7 10-12 13Z" fill="#2a2a2f"/>
+  <ellipse cx="134.5" cy="66" rx="1.5" ry="1.9" fill="#2a2a2f"/>
+  <ellipse cx="145.5" cy="66" rx="1.5" ry="1.9" fill="#2a2a2f"/>
+  <path d="M135.5 72.5q4.5 3.5 9 0" fill="none" stroke="#2a2a2f" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="131" cy="71" r="2.6" fill="#f66f1e" opacity=".18"/>
+  <circle cx="149" cy="71" r="2.6" fill="#f66f1e" opacity=".18"/>
+  <!-- left arm (her left, viewer right) towards the laptop -->
+  <path d="M168 104c6 8 10 16 12 24" fill="none" stroke="#3b3a40" stroke-width="11" stroke-linecap="round"/>
+  <!-- right arm up, hand + handset at the ear -->
+  <path d="M110 108c-6-10-4-24 8-33" fill="none" stroke="#3b3a40" stroke-width="11" stroke-linecap="round"/>
+  <g class="rc-handset">
+    <path d="M124 52c-6 4-8 16-3 30" fill="none" stroke="#f66f1e" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="120" cy="72" r="5.4" fill="#e2ad86"/>
+  </g>
+  <path class="rc-ring" d="M112 52a10 10 0 0 0-3 9" fill="none" stroke="#f66f1e" stroke-width="2" stroke-linecap="round"/>
+  <path class="rc-ring" style="--i:1" d="M106 46a17 17 0 0 0-5 16" fill="none" stroke="#f66f1e" stroke-width="2" stroke-linecap="round"/>
+  <!-- desk -->
+  <rect x="8" y="127" width="224" height="9" rx="3" fill="#d9dce2"/>
+  <rect x="18" y="136" width="204" height="24" rx="2" fill="#e9ebef"/>
+  <!-- desk phone with the lifted handset's curly cord -->
+  <path d="M128.2 87.0 L127.8 88.2 L127.1 89.2 L126.1 90.1 L125.0 90.8 L123.8 91.1 L122.5 91.1 L121.4 90.8 L120.4 90.3 L119.7 89.6 L119.3 88.8 L119.2 88.0 L119.4 87.3 L119.9 86.7 L120.5 86.5 L121.2 86.5 L122.0 86.8 L122.6 87.4 L123.1 88.3 L123.3 89.4 L123.2 90.6 L122.8 91.7 L122.1 92.8 L121.1 93.7 L120.0 94.3 L118.8 94.7 L117.5 94.7 L116.4 94.4 L115.4 93.9 L114.7 93.2 L114.3 92.4 L114.2 91.5 L114.4 90.8 L114.9 90.3 L115.5 90.0 L116.2 90.0 L117.0 90.4 L117.6 91.0 L118.1 91.9 L118.3 93.0 L118.2 94.1 L117.8 95.3 L117.1 96.4 L116.1 97.3 L115.0 97.9 L113.8 98.2 L112.5 98.3 L111.4 98.0 L110.4 97.5 L109.7 96.7 L109.3 95.9 L109.2 95.1 L109.4 94.4 L109.9 93.9 L110.5 93.6 L111.2 93.6 L112.0 94.0 L112.6 94.6 L113.1 95.5 L113.3 96.5 L113.2 97.7 L112.8 98.9 L112.1 100.0 L111.1 100.8 L110.0 101.5 L108.8 101.8 L107.5 101.8 L106.4 101.6 L105.4 101.0 L104.7 100.3 L104.3 99.5 L104.2 98.7 L104.4 98.0 L104.9 97.4 L105.5 97.2 L106.2 97.2 L107.0 97.5 L107.6 98.2 L108.1 99.0 L108.3 100.1 L108.2 101.3 L107.8 102.5 L107.1 103.5 L106.1 104.4 L105.0 105.0 L103.8 105.4 L102.5 105.4 L101.4 105.1 L100.4 104.6 L99.7 103.9 L99.3 103.1 L99.2 102.3 L99.4 101.5 L99.9 101.0 L100.5 100.7 L101.2 100.8 L102.0 101.1 L102.6 101.7 L103.1 102.6 L103.3 103.7 L103.2 104.9 L102.8 106.0 L102.1 107.1 L101.1 108.0 L100.0 108.6 L98.8 109.0 L97.5 109.0 L96.4 108.7 L95.4 108.2 L94.7 107.5 L94.3 106.6 L94.2 105.8 L94.4 105.1 L94.9 104.6 L95.5 104.3 L96.2 104.3 L97.0 104.7 L97.6 105.3 L98.1 106.2 L98.3 107.3 L98.2 108.4 L97.8 109.6 L97.1 110.7 L96.1 111.6 L95.0 112.2 L93.8 112.5 L92.5 112.5 L91.4 112.3 L90.4 111.7 L89.7 111.0 L89.3 110.2 L89.2 109.4 L89.4 108.7 L89.9 108.2 L90.5 107.9 L91.2 107.9 L92.0 108.2 L92.6 108.9 L93.1 109.8 L93.3 110.8 L93.2 112.0" fill="none" stroke="#f66f1e" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+  <path d="M68 127l5-15h26l5 15Z" fill="#3b3a40"/>
+  <rect x="71" y="107" width="30" height="6" rx="3" fill="#2a2a2f"/>
+  <g fill="#8c8f98"><circle cx="80" cy="118" r="1.2"/><circle cx="86" cy="118" r="1.2"/><circle cx="92" cy="118" r="1.2"/><circle cx="80" cy="122.5" r="1.2"/><circle cx="86" cy="122.5" r="1.2"/><circle cx="92" cy="122.5" r="1.2"/></g>
+  <!-- laptop, lid towards us -->
+  <path d="M172 96h46a3 3 0 0 1 3 3v28h-52V99a3 3 0 0 1 3-3Z" fill="#c9ccd3"/>
+  <circle cx="195" cy="111" r="3.4" fill="#f66f1e"/>
+  <rect x="163" y="125" width="66" height="4" rx="2" fill="#aeb2ba"/>
+  <!-- mug + plant -->
+  <rect x="44" y="114" width="12" height="13" rx="2" fill="#fff" stroke="#d9dce2" stroke-width="1.5"/>
+  <path d="M56 117h2.5a3 3 0 0 1 0 6H56" fill="none" stroke="#d9dce2" stroke-width="1.5"/>
+  <path class="rc-steam" d="M48 110c-2-3 2-4 0-7M52 110c-2-3 2-4 0-7" fill="none" stroke="#c4c7ce" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M20 127l2-13h14l2 13Z" fill="#f66f1e"/>
+  <path d="M29 114c-6-6-10-14-8-22 5 5 8 13 8 22Z" fill="#7d9a6b"/>
+  <path d="M29 114c3-8 8-14 15-16-1 8-7 13-15 16Z" fill="#6c8a5c"/>
+  <path d="M29 114c0-9 1-17 5-24 2 9 0 17-5 24Z" fill="#8aa877"/>
+</svg>
