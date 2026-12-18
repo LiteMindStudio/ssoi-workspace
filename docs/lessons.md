@@ -18,6 +18,7 @@
 
 ## Preview and checks
 - **Hidden Browser pane** (log Dec): animations only advance on screenshots, so captures look half-faded or broken. Rule: show the pane before judging animations; time with `performance` entries.
+- **Feedback read too widely** (log 18 Dec, 19t → 19y): "the certificate section is not looking good" meant one card alone on the last row; a full redesign moved the NABL card out and Amit asked why. Rule: fix the exact thing named, write Amit's precise point in the log, and ask before redesigning a whole section.
 - **Port 4321 busy** (log Dec): another session's `astro dev` held it, and Astro 7 refuses a second server in the same folder. Rule: use that server for quick looks, `ssoi-built` (4322) for the final check.
 
 ## Windows and tools
