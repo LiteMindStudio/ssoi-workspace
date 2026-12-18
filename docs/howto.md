@@ -37,6 +37,7 @@ The preview name is in the address, so it should read well to them; the branch n
 - `next` → https://next-ssoi-website.litemindstudio.workers.dev : the next version, as it would go live. Reuse it every round (same bookmark).
 - `next-samples` → https://next-samples-ssoi-website.litemindstudio.workers.dev : the same with sample items shown. Build it with `showSampleTags` set to `true` in `src/data/site.json`, upload, then set it back to `false` by hand (not `git checkout`, which also throws away other unsaved edits in that file; never commit `true`).
 - Old names (`client-feedback`, `client-feedback-samples`) still open older copies: don't share them.
+- Amit's own check before a round goes to `next` (D97): `clean-look` → https://clean-look-ssoi-website.litemindstudio.workers.dev and `clean-look-samples` → https://clean-look-samples-ssoi-website.litemindstudio.workers.dev (branch `clean-look`). Not for the client.
 
 ## GitHub backup (D93)
 
