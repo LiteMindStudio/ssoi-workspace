@@ -47,6 +47,8 @@ Two private repos on the LiteMindStudio account (SSH alias `github.com-personal`
 | `ssoi\` (docs, rules, proposal) | `LiteMindStudio/ssoi-workspace` | in `ssoi\`: `git push` |
 | `ssoi\ssoi-website\` | `LiteMindStudio/ssoi-website` | in `ssoi-website\`: `git push --all` (every branch) |
 
+The SSH key has a password, so **you push and pull yourself** in your own terminal; Claude commits and gives you the commands. First push: `git push -u origin main` in each folder, then `git push origin --all` in `ssoi-website\` (main first so GitHub makes it the default branch).
+
 Pushing never changes the live site; only `wrangler deploy` does. Don't connect Cloudflare's "deploy from GitHub" (D87).
 
 New laptop: `git clone git@github.com-personal:LiteMindStudio/ssoi-workspace.git ssoi`, then inside `ssoi\`: `git clone git@github.com-personal:LiteMindStudio/ssoi-website.git`, then `npm install` in `ssoi-website\`. In each repo set `git config user.name "LiteMind Studio"` and `git config user.email litemindstudio@gmail.com` (the global identity is not yours). `ssoi-old\` is not on GitHub: copy it by hand if needed.
