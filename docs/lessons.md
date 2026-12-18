@@ -8,6 +8,7 @@
 - **Blank screenshots in the hidden pane** (log 17 Dec, 19n): the loader and reveal transitions never finish while the browser pane is hidden, so screenshots look empty. Rule: before a screenshot, hide `.loader` and add `*{transition:none!important;animation:none!important}` inline.
 - **Scripted CSS edits** (log Dec, recolour): a script dropped closing brackets on `rgb()` inside gradients. Rule: after any scripted CSS change, count brackets per line and build before looking.
 - **Shared class names** (log Dec, `.hero .wrap`): a selector also matched the slide-count wrap, so phone padding leaked into it. Rule: after changing a rule on a common class (`.wrap`, `.btn`), check every place it is used on phone and desktop.
+- **Font package differs per branch** (log 18 Dec, 20 (3)): `clean-look` uses IBM Plex, `client-feedback`/`main` use Inter, so after `git switch` the build failed (UnknownFilesystemError on the .woff2) and the dev server broke. Rule: after switching branches, `npm install`, then restart `ssoi-dev`.
 - **JS strings from Python** (log Dec): a Python heredoc turned `\\n` into a real newline and broke the build. Rule: edit JS/TS/Astro with the Edit tool, never heredocs or `sed -i`.
 
 ## Admin page (Sveltia)
