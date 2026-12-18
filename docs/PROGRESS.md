@@ -5,7 +5,7 @@
 
 ## Start here
 
-**16 Dec 2026: site LIVE on https://www.ssoi.co.in** (`ssoi-website/`, `main` at `a587a00` = live; never pushed). Old host died; owner + friend asked; zone on Amit's Cloudflare, apex → www, still noindex, sample items hidden, form sends via WhatsApp (D82). **Real content from the old site is live (D89):** 8 projects, 7 certificates with their years (ISO/NABL expired), photos, 30 client logos, logo loader, full company name.
+**16 Dec 2026: site LIVE on https://www.ssoi.co.in** (`ssoi-website/`, `main` at `a587a00` = live; on GitHub, D93). Old host died; owner + friend asked; zone on Amit's Cloudflare, apex → www, still noindex, sample items hidden, form sends via WhatsApp (D82). **Real content from the old site is live (D89):** 8 projects, 7 certificates with their years (ISO/NABL expired), photos, 30 client logos, logo loader, full company name.
 
 **Deal:** client chose **Complete ₹19,999** (15 Dec). **No agreement now (D83):** the owner read it as distrust; deal is verbal via the friend, don't chase the 15 Dec email. Work first, then the friend helps get the ₹10,000 advance. **Unpaid.** Free Google Workspace setup offered (Base plan, client pays Google). **Their own Cloudflare account at the advance, code at full payment** (D85, stages + admin access in `commercial.md` § Accounts). Deck: `SSOI-Website-Proposal-Revised.pdf` (v14).
 

@@ -28,7 +28,7 @@ Rules for any AI agent working in `ssoi/`. Read `CLAUDE.md` (where to look) and 
 - Noindex until launch. Once indexed, don't rename or remove a page's address without a redirect. The repo is handed to the client after full payment: nothing private in it (`.gitignore` covers `CLAUDE.md`, `AGENTS.md`, `.claude/`; `node docs/check-docs.mjs` checks).
 
 ## 5. Git
-- Two private repos (D93): `ssoi/` = `LiteMindStudio/ssoi-workspace` (docs, rules, proposal; never shared or handed over) and `ssoi-website/` = `LiteMindStudio/ssoi-website`. Run git in the folder you mean. Branch `main` = live; a new look gets its own branch (`docs/howto.md`). Both repos have a local identity "LiteMind Studio <litemindstudio@gmail.com>" (the global one is not Amit's own): never change it.
+- Two private repos (D93): `ssoi/` = `LiteMindStudio/ssoi-workspace` (docs, rules, proposal; never shared or handed over) and `ssoi-website/` = `LiteMindStudio/ssoi-website`. Run git in the folder you mean. Branch `main` = live; a new look gets its own branch (`docs/howto.md`). Both commit as "LiteMind Studio <litemindstudio@gmail.com>" (`ssoi/` sets it in its own config; `ssoi-website/` gets it from `~/.gitconfig-personal`, included for everything under `E:/Personal/`). The global identity is not Amit's own: never change any of these.
 - **Commit only when Amit asks. Pushing is Amit's (his SSH key has a password): give him the command for these two repos. No AI co-author or "Generated with" lines** (`.claude/settings.json` turns attribution off; keep messages clean by hand too).
 
 ## 6. Docs: one fact, one place, small start-up files
