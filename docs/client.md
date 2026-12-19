@@ -21,6 +21,8 @@
 | Logo | SSI mark, orange #F66F1E + charcoal #3B3A40 + grey; only a 170×70 PNG online | ✅; vector ❌ ask |
 | Lead source | Amit's friend works there (knows some React/HTML/CSS); got the boss's permission | ✅ Amit |
 | Mindset | Cost-sensitive; earlier declined a ₹10–15k attendance app (never mention it). 4–5 Dec: pushes hard on price (wants ₹15k, has a ₹10k quote, asked 2 more developers), no interest in automation or web apps, finds AMC "2 hrs/month" too little; mixes up domain and hosting | ✅ Amit (call + friend) |
+| Own lab | Setting up their own lab; may take about a year | ⚠️ friend via Amit, 19 Dec 2026 |
+| Work process | Work order by email → site test → hand-noted values sent to an email id + WhatsApp → reports → sent by email + WhatsApp → payments tracked; test register in Excel, one tab per client (`research/office-workflow-upsell.md`) | ✅ friend via Amit, 18 Dec 2026 |
 
 ## Contact (as on ssoi.co.in, checked 29 Nov 2026)
 

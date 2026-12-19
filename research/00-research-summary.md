@@ -71,3 +71,7 @@ Deck price checks: Hostinger Premium ₹449/mo and KVM 1 ₹999/mo renewals conf
 - **Slide 10:** remove or correct "10+ years of building business software" (Amit says it's not accurate).
 - **Slides 7 and 10 vs 13:** reword "Fully yours / no lock-in" to "becomes fully yours after the final payment".
 - **Pricing:** Starter ₹16,999 is under the ₹18,000 website floor in `litemind-business/playbook/03-pricing.md`. Raise it or note the exception.
+
+## 6. Later upsell: office workflow (19 Dec 2026)
+
+- `office-workflow-upsell.md`: their work order → test → report → payment steps, what their Excel shows, Google Sheet vs web app, WhatsApp options, monthly pricing idea, questions for the friend. Pitch only after full payment.
