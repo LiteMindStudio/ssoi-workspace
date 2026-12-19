@@ -13,13 +13,12 @@
 
 **Pending, in order:**
 00. **Branch `client-feedback` (D90–D96, committed, 35 logos): friend's rounds, NABL, director + team, photos.** Merge into `main` + deploy only on Amit's word. Open: director photo + message, team names/roles/photos, OK for pump-operator photo (face).
-000. **Branch `mixed-look` (D99, `c970f60`, preview `mixed-look`) = the friend's look, on `next` + `next-samples` (19 Dec).** Friend gets `next` (samples only to ask for photos); then merge into `client-feedback`. Motion ideas: log 19 Dec. `clean-look` stays for the owner.
+000. **Branch `mixed-look` (D99, `c970f60`, preview `mixed-look`) = the friend's look, on `next` + `next-samples` (19 Dec).** Friend gets `next` (samples only to ask for photos); then merge into `client-feedback`. `clean-look` stays for the owner. **Friend's test list (D101) in `35c6547`, on preview `amit-review` for Amit's check;** then `next`. Ask friend: `client.md` § Services ❌.
 0. **Polish the live site (`main`)**: it is the real site now, not a demo; owner back ~22–23 Dec. Ask the owner (via the friend): OK to show the NABL TC-16940 scan/symbol, renewed ISO 9001 scan (then swap scans + years in `certificates.json`), OK for client names/logos and project details (`client.md` § Old site database). Branch `real-content` is merged; new work goes on `main`. BPC look on branch `bpc-style` (`260941a`) **on hold, not shared**; show only if asked (`docs/howto.md`).
 1. Visible work first (real logo, photos, service texts, 2–3 projects; no Complete extras), then ask for the ₹10,000 advance via the friend; if nothing after about a week, pause. Before it: moonlighting check (`litemind-business/checklists/before-yes.md`); add SSOI as a code to `litemind-business/pipeline.md`.
 2. Assets from the friend (`proposal/msg-friend-assets.md`: logo, photos, certificate scans, founding year, OK for client names, real projects) and whose email their own Cloudflare sign-up uses. Answers → `docs/client.md`; untick `sample` on items once real.
 3. Still open (`docs/review-2026-11-30.md`): original photos, 2–3 real projects, 1 unconfirmed About claim (in-house CAPWAP).
-4. Site changes: skill `site-change` (live deploy only when Amit asks).
-5. **Admin demo: decide after tonight's review** (D91); from `main` after the merge. Plan: `docs/website.md` § Admin demo mode. Also test the Test-groups dropdown there.
+5. **Admin demo** (D91): from `main` after the merge; plan in `docs/website.md` § Admin demo mode.
 
 **At full payment (D86, not before):** live admin login (GitHub OAuth app + `sveltia-cms-auth` Worker; `repo`/`base_url` in `public/admin/config.yml`), training.
 
