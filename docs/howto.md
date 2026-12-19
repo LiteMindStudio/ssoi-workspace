@@ -38,7 +38,7 @@ The preview name is in the address, so it should read well to them; the branch n
 - `next-samples` → https://next-samples-ssoi-website.litemindstudio.workers.dev : the same with sample items shown. Build it with `showSampleTags` set to `true` in `src/data/site.json`, upload, then set it back to `false` by hand (not `git checkout`, which also throws away other unsaved edits in that file; never commit `true`).
 - Old names (`client-feedback`, `client-feedback-samples`) still open older copies: don't share them.
 - Amit's own check before a round goes to `next` (D97): `clean-look` → https://clean-look-ssoi-website.litemindstudio.workers.dev and `clean-look-samples` → https://clean-look-samples-ssoi-website.litemindstudio.workers.dev (branch `clean-look`). Since 18 Dec the client chooses between this look and `next`, so these may be shared too. After switching between the two branches run `npm install` (different fonts).
-- `mixed-look` → https://mixed-look-ssoi-website.litemindstudio.workers.dev (branch `mixed-look`, D99): Amit's check first; once he is happy it goes to `next` (one link to the friend). Same fonts as `clean-look`.
+- `mixed-look` → https://mixed-look-ssoi-website.litemindstudio.workers.dev (branch `mixed-look`, D99): Amit's own check. Since 19 Dec `next` / `next-samples` are built from `mixed-look` (not `client-feedback`). Same fonts as `clean-look`.
 
 ## GitHub backup (D93)
 
